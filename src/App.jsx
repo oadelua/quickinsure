@@ -1,3 +1,4 @@
+import { generatePolicyPDF } from './pdfService'
 import { useState, useEffect } from 'react'
 import { auth, db } from './firebase'
 import { sendOTPEmail } from './emailService'
@@ -98,38 +99,38 @@ export default function App() {
   const [showToken, setShowToken] = useState(false)
   const [sessionTime, setSessionTime] = useState(1800)
 
- useEffect(() => {
-  const unsub = onAuthStateChanged(auth, async (user) => {
-    if (user) {
-      setCurrentUser(user)
-      let attempts = 0
-      const maxAttempts = 5
-      const fetchProfile = async () => {
-        try {
-          const profileDoc = await getDoc(doc(db, 'users', user.uid))
-          if (profileDoc.exists()) {
-            setUserProfile(profileDoc.data())
-            setLoading(false)
-          } else if (attempts < maxAttempts) {
-            attempts++
-            setTimeout(fetchProfile, 500)
-          } else {
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        setCurrentUser(user)
+        let attempts = 0
+        const maxAttempts = 5
+        const fetchProfile = async () => {
+          try {
+            const profileDoc = await getDoc(doc(db, 'users', user.uid))
+            if (profileDoc.exists()) {
+              setUserProfile(profileDoc.data())
+              setLoading(false)
+            } else if (attempts < maxAttempts) {
+              attempts++
+              setTimeout(fetchProfile, 500)
+            } else {
+              setLoading(false)
+            }
+          } catch (e) {
+            console.error('Profile fetch error:', e)
             setLoading(false)
           }
-        } catch(e) {
-          console.error('Profile fetch error:', e)
-          setLoading(false)
         }
+        fetchProfile()
+      } else {
+        setCurrentUser(null)
+        setUserProfile(null)
+        setLoading(false)
       }
-      fetchProfile()
-    } else {
-      setCurrentUser(null)
-      setUserProfile(null)
-      setLoading(false)
-    }
-  })
-  return unsub
-}, [])
+    })
+    return unsub
+  }, [])
 
   useEffect(() => {
     if (!currentUser) return
@@ -154,12 +155,12 @@ export default function App() {
     } catch (e) { console.error('Audit log error:', e) }
   }
 
- const handleLogout = async () => {
-  await addAudit('User logged out', 'auth')
-  await signOut(auth)
-  setOtpVerified(false)
-  setView('home')
-}
+  const handleLogout = async () => {
+    await addAudit('User logged out', 'auth')
+    await signOut(auth)
+    setOtpVerified(false)
+    setView('home')
+  }
 
   if (loading) return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', flexDirection: 'column', gap: 12 }}>
@@ -211,8 +212,8 @@ export default function App() {
       </div>
 
       {!currentUser || !otpVerified ? (
-  <AuthPage otpVerified={otpVerified} setOtpVerified={setOtpVerified} />
-) : (
+        <AuthPage otpVerified={otpVerified} setOtpVerified={setOtpVerified} />
+      ) : (
         <div style={S.layout}>
           <Sidebar role={userProfile?.role} view={view} setView={setView} />
           <div style={S.content}>
@@ -249,72 +250,72 @@ function AuthPage({ otpVerified, setOtpVerified }) {
   const strength = getPasswordStrength(password)
 
   const handleLogin = async () => {
-  if (locked) { setError('Account locked. Please contact admin@quickinsure.com'); return }
-  setLoading(true); setError('')
-  try {
-    const cred = await signInWithEmailAndPassword(auth, email, password)
-    const profileDoc = await getDoc(doc(db, 'users', cred.user.uid))
-    if (!profileDoc.exists()) {
-      setError('User profile not found. Please register.')
-      await signOut(auth)
-      setLoading(false)
-      return
-    }
-    const profile = profileDoc.data()
-    setPendingProfile(profile)
-    const code = generateMFACode()
-    setMfaCode(code)
+    if (locked) { setError('Account locked. Please contact admin@quickinsure.com'); return }
+    setLoading(true); setError('')
     try {
-      const sent = await sendOTPEmail(email, profile.name, code)
-      setMfaEmailSent(sent)
-    } catch(emailErr) {
-      setMfaEmailSent(false)
-    }
-    await addDoc(collection(db, 'auditLog'), {
-      userId: cred.user.uid,
-      userName: profile.name,
-      action: 'Login attempt — OTP email sent',
-      type: 'auth',
-      ip: '192.168.1.' + Math.floor(Math.random() * 50 + 10),
-      createdAt: serverTimestamp()
-    })
-    setMfaStep(true)
-  } catch (e) {
-    const na = attempts + 1; setAttempts(na)
-    if (na >= 3) {
-      setLocked(true)
-      setError('Account locked: 3 failed attempts. Security alert raised.')
-    } else {
-      setError(`Invalid credentials. ${3 - na} attempt(s) remaining before lockout.`)
-    }
-  }
-  setLoading(false)
-}
-const handleMFA = async () => {
-  if (mfaInput !== mfaCode) {
-    setError('Invalid verification code. Please try again.')
-    return
-  }
-  setLoading(true)
-  try {
-    const uid = auth.currentUser?.uid
-    if (uid) {
+      const cred = await signInWithEmailAndPassword(auth, email, password)
+      const profileDoc = await getDoc(doc(db, 'users', cred.user.uid))
+      if (!profileDoc.exists()) {
+        setError('User profile not found. Please register.')
+        await signOut(auth)
+        setLoading(false)
+        return
+      }
+      const profile = profileDoc.data()
+      setPendingProfile(profile)
+      const code = generateMFACode()
+      setMfaCode(code)
+      try {
+        const sent = await sendOTPEmail(email, profile.name, code)
+        setMfaEmailSent(sent)
+      } catch (emailErr) {
+        setMfaEmailSent(false)
+      }
       await addDoc(collection(db, 'auditLog'), {
-        userId: uid,
-        userName: pendingProfile?.name || 'Unknown',
-        action: 'Login successful — Email OTP verified',
+        userId: cred.user.uid,
+        userName: profile.name,
+        action: 'Login attempt — OTP email sent',
         type: 'auth',
         ip: '192.168.1.' + Math.floor(Math.random() * 50 + 10),
         createdAt: serverTimestamp()
       })
+      setMfaStep(true)
+    } catch (e) {
+      const na = attempts + 1; setAttempts(na)
+      if (na >= 3) {
+        setLocked(true)
+        setError('Account locked: 3 failed attempts. Security alert raised.')
+      } else {
+        setError(`Invalid credentials. ${3 - na} attempt(s) remaining before lockout.`)
+      }
     }
-    setOtpVerified(true)
-  } catch(e) {
-    console.error('MFA error:', e)
-    setOtpVerified(true)
+    setLoading(false)
   }
-  setLoading(false)
-}
+  const handleMFA = async () => {
+    if (mfaInput !== mfaCode) {
+      setError('Invalid verification code. Please try again.')
+      return
+    }
+    setLoading(true)
+    try {
+      const uid = auth.currentUser?.uid
+      if (uid) {
+        await addDoc(collection(db, 'auditLog'), {
+          userId: uid,
+          userName: pendingProfile?.name || 'Unknown',
+          action: 'Login successful — Email OTP verified',
+          type: 'auth',
+          ip: '192.168.1.' + Math.floor(Math.random() * 50 + 10),
+          createdAt: serverTimestamp()
+        })
+      }
+      setOtpVerified(true)
+    } catch (e) {
+      console.error('MFA error:', e)
+      setOtpVerified(true)
+    }
+    setLoading(false)
+  }
 
   const handleRegister = async () => {
     if (!gdpr) { setError('You must accept the GDPR consent to register.'); return }
@@ -558,7 +559,7 @@ function CustomerDashboard({ currentUser, userProfile, view, setView, addAudit }
   if (view === 'buy') return <BuyPolicy currentUser={currentUser} userProfile={userProfile} setPolicies={setPolicies} addAudit={addAudit} setView={setView} />
   if (view === 'claims') return <SubmitClaim currentUser={currentUser} userProfile={userProfile} policies={policies} claims={claims} setClaims={setClaims} addAudit={addAudit} setView={setView} />
   if (view === 'track') return <TrackClaims claims={claims} loading={loading} />
-  if (view === 'policies') return <MyPolicies policies={policies} setView={setView} loading={loading} />
+  if (view === 'policies') return <MyPolicies policies={policies} setView={setView} loading={loading} userProfile={userProfile} />
 
   const activePolicies = policies.filter(p => p.status === 'active')
   const pendingClaims = claims.filter(c => c.status === 'pending')
@@ -781,7 +782,7 @@ function BuyPolicy({ currentUser, userProfile, addAudit, setView }) {
   )
 }
 
-function MyPolicies({ policies, setView, loading }) {
+function MyPolicies({ policies, setView, loading, userProfile }) {
   return (
     <div>
       <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>My Policies</div>
@@ -800,6 +801,12 @@ function MyPolicies({ policies, setView, loading }) {
             <div><span style={{ color: '#64748b' }}>Start: </span>{p.startDate}</div>
             <div><span style={{ color: '#64748b' }}>End: </span>{p.endDate}</div>
           </div>
+          <button
+            style={{ ...S.btnSmall, marginTop: 12, background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0' }}
+            onClick={() => generatePolicyPDF(p, userProfile.name)}
+          >
+            ⬇ Download Policy PDF
+          </button>
         </div>
       ))}
       <button style={S.btnSmall} onClick={() => setView('buy')}>+ Buy New Policy</button>
