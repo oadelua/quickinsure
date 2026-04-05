@@ -45,27 +45,27 @@ function calcPremium(type, data) {
 }
 
 const S = {
-  app: { minHeight: '100vh', display: 'flex', flexDirection: 'column', fontFamily: 'system-ui,-apple-system,sans-serif', background: '#f8f9fa', color: '#1a1a2e' },
-  navbar: { background: '#1a1a2e', color: 'white', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'relative' },
-  demoBanner: { background: '#0f172a', color: '#e2e8f0', padding: '8px 24px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' },
+  app: { minHeight: '100vh', display: 'flex', flexDirection: 'column', fontFamily: 'system-ui,-apple-system,sans-serif', background: '#f0f4f8', color: '#0f1923' },
+  navbar: { background: 'linear-gradient(135deg, #0f1923 0%, #1a2f3a 100%)', color: 'white', padding: '14px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'relative', borderBottom: '1px solid rgba(20,184,166,0.3)' },
+  demoBanner: { background: '#0f1923', color: '#e2e8f0', padding: '8px 28px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', borderBottom: '1px solid rgba(20,184,166,0.2)' },
   layout: { display: 'flex', flex: 1 },
-  sidebar: { width: 220, background: 'white', borderRight: '1px solid #e2e8f0', minHeight: 'calc(100vh - 90px)', padding: '16px 0', flexShrink: 0 },
-  content: { flex: 1, padding: 24, overflowY: 'auto' },
-  card: { background: 'white', borderRadius: 12, border: '1px solid #e2e8f0', padding: 20, marginBottom: 16 },
-  input: { width: '100%', padding: '9px 12px', border: '1px solid #d1d5db', borderRadius: 8, fontSize: 14, outline: 'none', boxSizing: 'border-box' },
-  select: { width: '100%', padding: '9px 12px', border: '1px solid #d1d5db', borderRadius: 8, fontSize: 14, outline: 'none', background: 'white', boxSizing: 'border-box' },
-  btnPrimary: { padding: '9px 18px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 500, background: '#4f46e5', color: 'white', width: '100%', marginBottom: 8 },
-  btnSecondary: { padding: '9px 18px', borderRadius: 8, border: '1px solid #e2e8f0', cursor: 'pointer', fontSize: 13, fontWeight: 500, background: '#f1f5f9', color: '#475569', width: '100%', marginBottom: 8 },
-  btnSuccess: { padding: '6px 14px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 500, background: '#10b981', color: 'white' },
-  btnDanger: { padding: '6px 14px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 500, background: '#ef4444', color: 'white' },
-  btnSmall: { padding: '5px 12px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 500, background: '#4f46e5', color: 'white' },
-  alertError: { padding: '10px 14px', borderRadius: 8, fontSize: 13, marginBottom: 12, background: '#fef2f2', color: '#991b1b', border: '1px solid #fecaca' },
-  alertSuccess: { padding: '10px 14px', borderRadius: 8, fontSize: 13, marginBottom: 12, background: '#f0fdf4', color: '#166534', border: '1px solid #bbf7d0' },
-  alertWarning: { padding: '10px 14px', borderRadius: 8, fontSize: 13, marginBottom: 12, background: '#fffbeb', color: '#92400e', border: '1px solid #fde68a' },
-  alertInfo: { padding: '10px 14px', borderRadius: 8, fontSize: 13, marginBottom: 12, background: '#eff6ff', color: '#1e40af', border: '1px solid #bfdbfe' },
+  sidebar: { width: 240, background: '#0f1923', minHeight: 'calc(100vh - 90px)', padding: '20px 0', flexShrink: 0, borderRight: '1px solid rgba(20,184,166,0.15)' },
+  content: { flex: 1, padding: 28, overflowY: 'auto', background: '#f0f4f8' },
+  card: { background: 'white', borderRadius: 16, border: '1px solid #e2e8f0', padding: 24, marginBottom: 20, boxShadow: '0 1px 3px rgba(0,0,0,0.06)' },
+  input: { width: '100%', padding: '11px 14px', border: '1.5px solid #e2e8f0', borderRadius: 10, fontSize: 14, outline: 'none', boxSizing: 'border-box', background: '#f8fafc', transition: 'border 0.2s' },
+  select: { width: '100%', padding: '11px 14px', border: '1.5px solid #e2e8f0', borderRadius: 10, fontSize: 14, outline: 'none', background: 'white', boxSizing: 'border-box', color: '#1a1a2e' },
+  btnPrimary: { padding: '11px 20px', borderRadius: 10, border: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 600, background: 'linear-gradient(135deg, #0d9488 0%, #0f766e 100%)', color: 'white', width: '100%', marginBottom: 10, letterSpacing: '0.3px' },
+  btnSecondary: { padding: '11px 20px', borderRadius: 10, border: '1.5px solid #e2e8f0', cursor: 'pointer', fontSize: 14, fontWeight: 500, background: 'white', color: '#475569', width: '100%', marginBottom: 10 },
+  btnSuccess: { padding: '7px 16px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 600, background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: 'white' },
+  btnDanger: { padding: '7px 16px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 600, background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', color: 'white' },
+  btnSmall: { padding: '6px 14px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 600, background: 'linear-gradient(135deg, #0d9488 0%, #0f766e 100%)', color: 'white' },
+  alertError: { padding: '12px 16px', borderRadius: 10, fontSize: 13, marginBottom: 14, background: '#fef2f2', color: '#991b1b', border: '1px solid #fecaca', display: 'flex', alignItems: 'center', gap: 8 },
+  alertSuccess: { padding: '12px 16px', borderRadius: 10, fontSize: 13, marginBottom: 14, background: '#f0fdf4', color: '#166534', border: '1px solid #bbf7d0', display: 'flex', alignItems: 'center', gap: 8 },
+  alertWarning: { padding: '12px 16px', borderRadius: 10, fontSize: 13, marginBottom: 14, background: '#fffbeb', color: '#92400e', border: '1px solid #fde68a', display: 'flex', alignItems: 'center', gap: 8 },
+  alertInfo: { padding: '12px 16px', borderRadius: 10, fontSize: 13, marginBottom: 14, background: '#f0fdfa', color: '#0f766e', border: '1px solid #99f6e4', display: 'flex', alignItems: 'center', gap: 8 },
   table: { width: '100%', borderCollapse: 'collapse', fontSize: 13 },
-  th: { padding: '10px 12px', textAlign: 'left', fontWeight: 600, color: '#374151', borderBottom: '1px solid #e2e8f0', fontSize: 13, background: '#f8fafc' },
-  td: { padding: '10px 12px', fontSize: 13, borderBottom: '1px solid #f1f5f9' },
+  th: { padding: '12px 16px', textAlign: 'left', fontWeight: 600, color: '#374151', borderBottom: '2px solid #e2e8f0', fontSize: 12, background: '#f8fafc', textTransform: 'uppercase', letterSpacing: '0.5px' },
+  td: { padding: '12px 16px', fontSize: 13, borderBottom: '1px solid #f1f5f9', color: '#374151' },
 }
 
 function statusBadge(status) {
@@ -83,8 +83,9 @@ function statusBadge(status) {
 function roleBadge(role) {
   const map = {
     customer: { bg: '#dbeafe', color: '#1d4ed8' },
-    officer: { bg: '#fef3c7', color: '#b45309' },
-    admin: { bg: '#fce7f3', color: '#be185d' },
+    officer_initiator: { bg: '#fef3c7', color: '#b45309' },
+    officer_authorizer: { bg: '#fce7f3', color: '#be185d' },
+    admin: { bg: '#f3e8ff', color: '#7c3aed' },
   }
   const s = map[role] || { bg: '#f1f5f9', color: '#64748b' }
   return { padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600, background: s.bg, color: s.color }
@@ -171,8 +172,8 @@ export default function App() {
 
   return (
     <div style={S.app}>
-      {currentUser && userProfile && (
-        <div style={S.demoBanner}>
+      {currentUser && userProfile && otpVerified && (
+  <div style={S.demoBanner}>
           <span style={{ color: '#94a3b8', fontWeight: 600 }}>QuickInsure ICMS</span>
           <span style={{ color: '#4f46e5' }}>|</span>
           <span style={{ color: '#94a3b8' }}>Logged in as: <span style={{ color: 'white' }}>{userProfile.name}</span></span>
@@ -186,17 +187,20 @@ export default function App() {
 
       <div style={S.navbar}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 36, height: 36, background: '#4f46e5', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'white', fontSize: 14 }}>QI</div>
+          <div style={{ width: 40, height: 40, background: 'linear-gradient(135deg, #0d9488 0%, #0f766e 100%)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, color: 'white', fontSize: 15, boxShadow: '0 4px 12px rgba(13,148,136,0.4)' }}>QI</div>
           <div>
-            <div style={{ fontSize: 18, fontWeight: 700 }}>QuickInsure</div>
-            <div style={{ fontSize: 11, color: '#94a3b8' }}>InsureTech Platform</div>
+            <div style={{ fontSize: 19, fontWeight: 800, color: 'white', letterSpacing: '-0.3px' }}>QuickInsure</div>
+<div style={{ fontSize: 11, color: 'rgba(20,184,166,0.8)', letterSpacing: '0.5px', textTransform: 'uppercase' }}>InsureTech Platform</div>
           </div>
         </div>
-        {currentUser && userProfile && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        {currentUser && userProfile && otpVerified && (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={roleBadge(userProfile.role)}>
-              {userProfile.role === 'officer' ? 'Claims Officer' : userProfile.role.charAt(0).toUpperCase() + userProfile.role.slice(1)}
-            </span>
+{userProfile.role === 'officer_initiator' ? 'Claims Officer (Initiator)' :
+ userProfile.role === 'officer_authorizer' ? 'Claims Officer (Authorizer)' :
+ userProfile.role === 'admin' ? 'Administrator' :
+ userProfile.role === 'customer' ? 'Customer' : userProfile.role}       
+      </span>
             <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600, background: '#dcfce7', color: '#15803d' }}>🔒 Secured</span>
             <button onClick={() => setShowToken(s => !s)} style={{ padding: '5px 12px', borderRadius: 8, border: '1px solid #334155', background: 'transparent', color: '#94a3b8', fontSize: 12, cursor: 'pointer' }}>JWT Token</button>
             <button onClick={handleLogout} style={{ padding: '5px 12px', borderRadius: 8, border: 'none', background: '#ef4444', color: 'white', fontSize: 12, cursor: 'pointer' }}>Logout</button>
@@ -218,8 +222,9 @@ export default function App() {
           <Sidebar role={userProfile?.role} view={view} setView={setView} />
           <div style={S.content}>
             {userProfile?.role === 'customer' && <CustomerDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
-            {userProfile?.role === 'officer' && <OfficerDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
-            {userProfile?.role === 'admin' && <AdminDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
+{userProfile?.role === 'officer_initiator' && <InitiatorDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
+{userProfile?.role === 'officer_authorizer' && <AuthorizerDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
+{userProfile?.role === 'admin' && <AdminDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
           </div>
         </div>
       )}
@@ -345,8 +350,8 @@ function AuthPage({ otpVerified, setOtpVerified }) {
     }
   }
 
-  const center = { display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 'calc(100vh - 57px)', background: '#f8f9fa', padding: 24 }
-  const box = { background: 'white', borderRadius: 16, border: '1px solid #e2e8f0', padding: 32, width: '100%', maxWidth: 420 }
+  const center = { display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 'calc(100vh - 57px)', background: 'linear-gradient(135deg, #0f1923 0%, #0d3d36 50%, #0f1923 100%)', padding: 24, position: 'relative', overflow: 'hidden' }
+const box = { background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)', borderRadius: 24, border: '1px solid rgba(20,184,166,0.3)', padding: 36, width: '100%', maxWidth: 440, position: 'relative', zIndex: 1 }
 
   if (mfaStep) return (
     <div style={center}>
@@ -378,16 +383,16 @@ function AuthPage({ otpVerified, setOtpVerified }) {
         )}
         {error && <div style={S.alertError}>{error}</div>}
         <div style={{ marginBottom: 14 }}>
-          <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>
-            Enter 6-digit verification code
-          </label>
+          <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5, color: 'rgba(255,255,255,0.7)' }}>
+  Enter 6-digit verification code
+</label>
           <input
-            style={{ ...S.input, fontSize: 22, letterSpacing: 8, textAlign: 'center' }}
-            maxLength={6}
-            value={mfaInput}
-            onChange={e => setMfaInput(e.target.value)}
-            placeholder="000000"
-          />
+  style={{ ...S.input, fontSize: 22, letterSpacing: 8, textAlign: 'center', background: 'rgba(255,255,255,0.08)', border: '1.5px solid rgba(20,184,166,0.3)', color: 'white', borderRadius: 10 }}
+  maxLength={6}
+  value={mfaInput}
+  onChange={e => setMfaInput(e.target.value)}
+  placeholder="000000"
+/>
           <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4, textAlign: 'center' }}>
             Code expires in 10 minutes
           </div>
@@ -458,11 +463,11 @@ function AuthPage({ otpVerified, setOtpVerified }) {
               <input style={S.input} value={name} onChange={e => setName(e.target.value)} placeholder="John Smith" />
             </div>
             <div style={{ marginBottom: 12 }}>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Email Address</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5, color: 'rgba(255,255,255,0.7)' }}>Email Address</label>
               <input style={S.input} type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="john@example.com" />
             </div>
             <div style={{ marginBottom: 12 }}>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Password</label>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5, color: 'rgba(255,255,255,0.7)' }}>Password</label>
               <input style={S.input} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Min 8 characters" />
               {password && (
                 <>
@@ -474,10 +479,11 @@ function AuthPage({ otpVerified, setOtpVerified }) {
             <div style={{ marginBottom: 14 }}>
               <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Account Role</label>
               <select style={{ ...S.select, color: '#1a1a2e', background: 'white' }} value={role} onChange={e => setRole(e.target.value)}>
-                <option value="customer">Customer</option>
-                <option value="officer">Claims Officer</option>
-                <option value="admin">Administrator</option>
-              </select>
+  <option value="customer">Customer</option>
+  <option value="officer_initiator">Claims Officer (Initiator)</option>
+  <option value="officer_authorizer">Claims Officer (Authorizer)</option>
+  <option value="admin">Administrator</option>
+</select>
               <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 3 }}>In production, Officer and Admin roles are assigned by system administrators only.</div>
             </div>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: '#f8fafc', padding: 12, borderRadius: 8, marginBottom: 14 }}>
@@ -496,28 +502,36 @@ function AuthPage({ otpVerified, setOtpVerified }) {
 
   return (
     <div style={center}>
+      <div style={{ position: 'absolute', width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(13,148,136,0.15) 0%, transparent 70%)', top: '-100px', right: '-100px', pointerEvents: 'none' }}/>
+      <div style={{ position: 'absolute', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(13,148,136,0.1) 0%, transparent 70%)', bottom: '-80px', left: '-80px', pointerEvents: 'none' }}/>
       <div style={box}>
-        <div style={{ textAlign: 'center', marginBottom: 24 }}>
-          <div style={{ width: 60, height: 60, background: '#4f46e5', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', fontSize: 24, color: 'white', fontWeight: 700 }}>QI</div>
-          <div style={{ fontSize: 22, fontWeight: 700 }}>Welcome to QuickInsure</div>
-          <div style={{ fontSize: 13, color: '#64748b', marginTop: 4 }}>Secure micro-insurance platform</div>
+        <div style={{ textAlign: 'center', marginBottom: 28 }}>
+          <div style={{ width: 64, height: 64, background: 'linear-gradient(135deg, #0d9488 0%, #0f766e 100%)', borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: 26, color: 'white', fontWeight: 800, boxShadow: '0 8px 32px rgba(13,148,136,0.4)' }}>QI</div>
+          <div style={{ fontSize: 26, fontWeight: 800, color: 'white', letterSpacing: '-0.5px' }}>Welcome to QuickInsure</div>
+          <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', marginTop: 6 }}>Secure micro-insurance platform</div>
         </div>
         {locked && <div style={S.alertError}>🔒 Account locked. Too many failed attempts. Contact admin@quickinsure.com</div>}
         {!locked && error && <div style={S.alertError}>{error}</div>}
         {attempts > 0 && !locked && <div style={S.alertWarning}>⚠ Rate limit: {3 - attempts} attempt(s) remaining before lockout</div>}
         <div style={{ marginBottom: 12 }}>
-          <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Email Address</label>
-          <input style={S.input} type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="your@email.com" disabled={locked} onKeyDown={e => e.key === 'Enter' && handleLogin()} />
+          <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5, color: 'rgba(255,255,255,0.7)' }}>Email Address</label>
+          <input style={{...S.input, background: 'rgba(255,255,255,0.08)', border: '1.5px solid rgba(20,184,166,0.3)', color: 'white', borderRadius: 10}} type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="your@email.com" disabled={locked} onKeyDown={e => e.key === 'Enter' && handleLogin()} />
         </div>
         <div style={{ marginBottom: 14 }}>
-          <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Password</label>
-          <input style={S.input} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" disabled={locked} onKeyDown={e => e.key === 'Enter' && handleLogin()} />
+          <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5, color: 'rgba(255,255,255,0.7)' }}>Password</label>
+          <input style={{...S.input, background: 'rgba(255,255,255,0.08)', border: '1.5px solid rgba(20,184,166,0.3)', color: 'white', borderRadius: 10}} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" disabled={locked} onKeyDown={e => e.key === 'Enter' && handleLogin()} />
           {password && <div style={{ height: 4, borderRadius: 2, marginTop: 4, background: strength === 'strong' ? '#10b981' : strength === 'medium' ? '#f59e0b' : '#ef4444', width: strength === 'strong' ? '100%' : strength === 'medium' ? '66%' : '33%' }} />}
         </div>
         <button style={{ ...S.btnPrimary, opacity: locked || !email || !password || loading ? 0.5 : 1 }} onClick={handleLogin} disabled={locked || !email || !password || loading}>
           {loading ? 'Signing in...' : 'Sign In Securely'}
         </button>
-        <button style={S.btnSecondary} onClick={() => setMode('register')}>Create New Account</button>
+        <button style={{...S.btnSecondary, background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.8)', border: '1.5px solid rgba(255,255,255,0.15)'}} onClick={() => setMode('register')}>Create New Account</button>
+        <div style={{ background: 'rgba(13,148,136,0.1)', border: '1px solid rgba(20,184,166,0.2)', borderRadius: 10, padding: 14, fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 10 }}>
+  <div style={{ marginBottom: 5, display: 'flex', alignItems: 'center', gap: 8 }}><span style={{ color: '#0d9488' }}>✓</span> Passwords hashed by Firebase Auth — never stored in plain text</div>
+  <div style={{ marginBottom: 5, display: 'flex', alignItems: 'center', gap: 8 }}><span style={{ color: '#0d9488' }}>✓</span> Email OTP verification on every login</div>
+  <div style={{ marginBottom: 5, display: 'flex', alignItems: 'center', gap: 8 }}><span style={{ color: '#0d9488' }}>✓</span> Account lockout after 3 failed attempts</div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span style={{ color: '#0d9488' }}>✓</span> GDPR compliant data handling</div>
+</div>
       </div>
     </div>
   )
@@ -526,15 +540,19 @@ function AuthPage({ otpVerified, setOtpVerified }) {
 function Sidebar({ role, view, setView }) {
   const items = {
     customer: [{ id: 'home', icon: '🏠', label: 'Dashboard' }, { id: 'policies', icon: '📋', label: 'My Policies' }, { id: 'buy', icon: '➕', label: 'Buy Policy' }, { id: 'claims', icon: '📤', label: 'Submit Claim' }, { id: 'track', icon: '🔍', label: 'Track Claims' }],
-    officer: [{ id: 'home', icon: '🏠', label: 'Dashboard' }, { id: 'review', icon: '📋', label: 'Review Claims' }, { id: 'alerts', icon: '⚠️', label: 'Fraud Alerts' }],
+    officer_initiator: [{ id: 'home', icon: '🏠', label: 'Dashboard' }, { id: 'review', icon: '📋', label: 'Review Claims' }, { id: 'alerts', icon: '⚠️', label: 'Fraud Alerts' }],
+    officer_authorizer: [{ id: 'home', icon: '🏠', label: 'Dashboard' }, { id: 'authorize', icon: '✅', label: 'Authorize Claims' }],
     admin: [{ id: 'home', icon: '🏠', label: 'Dashboard' }, { id: 'users', icon: '👥', label: 'Users' }, { id: 'audit', icon: '📜', label: 'Audit Log' }, { id: 'incidents', icon: '🚨', label: 'Incidents' }, { id: 'compliance', icon: '✅', label: 'Compliance' }],
   }
   return (
-    <div style={S.sidebar}>
+    <div style={{ ...S.sidebar, display: 'flex', flexDirection: 'column', paddingTop: 24 }}>
+      <div style={{ padding: '0 20px 20px', borderBottom: '1px solid rgba(20,184,166,0.15)', marginBottom: 8 }}>
+  <div style={{ fontSize: 10, color: 'rgba(20,184,166,0.6)', letterSpacing: '1.5px', textTransform: 'uppercase', fontWeight: 600 }}>Navigation</div>
+</div>
       {(items[role] || []).map(item => (
-        <button key={item.id} onClick={() => setView(item.id)} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 16px', cursor: 'pointer', fontSize: 13, color: view === item.id ? '#4f46e5' : '#64748b', background: view === item.id ? '#eff6ff' : 'transparent', border: 'none', borderRight: view === item.id ? '2px solid #4f46e5' : 'none', width: '100%', textAlign: 'left', fontWeight: view === item.id ? 500 : 400 }}>
-          <span style={{ fontSize: 16, width: 20, textAlign: 'center' }}>{item.icon}</span>{item.label}
-        </button>
+        <button key={item.id} onClick={() => setView(item.id)} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 20px', cursor: 'pointer', fontSize: 13, color: view === item.id ? '#0d9488' : 'rgba(255,255,255,0.5)', background: view === item.id ? 'rgba(13,148,136,0.1)' : 'transparent', border: 'none', borderLeft: view === item.id ? '3px solid #0d9488' : '3px solid transparent', width: '100%', textAlign: 'left', fontWeight: view === item.id ? 600 : 400, transition: 'all 0.2s' }}>
+  <span style={{ fontSize: 16, width: 20, textAlign: 'center' }}>{item.icon}</span>{item.label}
+</button>
       ))}
     </div>
   )
@@ -567,15 +585,21 @@ function CustomerDashboard({ currentUser, userProfile, view, setView, addAudit }
 
   return (
     <div>
-      <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>Welcome back, {userProfile.name.split(' ')[0]}!</div>
-      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>Your insurance dashboard</div>
+      <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 4, color: '#0f1923', letterSpacing: '-0.5px' }}>Welcome back, {userProfile.name.split(' ')[0]}! 👋</div>
+<div style={{ fontSize: 14, color: '#64748b', marginBottom: 24 }}>Here's your insurance overview</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
-        {[{ label: 'Active Policies', val: activePolicies.length, color: '#4f46e5' }, { label: 'Total Claims', val: claims.length, color: '#1a1a2e' }, { label: 'Approved', val: approvedClaims.length, color: '#10b981' }, { label: 'Pending', val: pendingClaims.length, color: '#f59e0b' }].map(s => (
-          <div key={s.label} style={{ background: 'white', borderRadius: 10, border: '1px solid #e2e8f0', padding: 16, textAlign: 'center' }}>
-            <div style={{ fontSize: 28, fontWeight: 700, color: s.color }}>{s.val}</div>
-            <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>{s.label}</div>
-          </div>
-        ))}
+       {[
+  { label: 'Active Policies', val: activePolicies.length, color: '#0d9488', icon: '📋', bg: 'linear-gradient(135deg, #0f1923 0%, #0d3d36 100%)' },
+  { label: 'Total Claims', val: claims.length, color: '#94a3b8', icon: '📁', bg: 'linear-gradient(135deg, #0f1923 0%, #1a2f3a 100%)' },
+  { label: 'Approved', val: approvedClaims.length, color: '#10b981', icon: '✅', bg: 'linear-gradient(135deg, #0f1923 0%, #064e3b 100%)' },
+  { label: 'Pending', val: pendingClaims.length, color: '#f59e0b', icon: '⏳', bg: 'linear-gradient(135deg, #0f1923 0%, #3d2f00 100%)' }
+].map(s => (
+  <div key={s.label} style={{ background: s.bg, borderRadius: 16, border: '1px solid rgba(20,184,166,0.15)', padding: 20, textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
+    <div style={{ fontSize: 24, marginBottom: 8 }}>{s.icon}</div>
+    <div style={{ fontSize: 32, fontWeight: 800, color: s.color }}>{s.val}</div>
+    <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 4, letterSpacing: '0.3px' }}>{s.label}</div>
+  </div>
+))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         <div style={S.card}>
@@ -583,7 +607,7 @@ function CustomerDashboard({ currentUser, userProfile, view, setView, addAudit }
           {loading ? <div style={{ color: '#94a3b8', fontSize: 13 }}>Loading...</div> : activePolicies.length === 0 ? (
             <div style={{ color: '#94a3b8', fontSize: 13 }}>No active policies. <button style={{ ...S.btnSmall, display: 'inline' }} onClick={() => setView('buy')}>Buy one now</button></div>
           ) : activePolicies.map(p => (
-            <div key={p.id} style={{ background: '#f8fafc', borderRadius: 8, padding: 12, marginBottom: 8, border: '1px solid #e2e8f0' }}>
+            <div key={p.id} style={{ background: 'linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%)', borderRadius: 12, padding: 14, marginBottom: 10, border: '1px solid rgba(13,148,136,0.2)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                 <span style={{ fontWeight: 600, fontSize: 14 }}>{p.type}</span>
                 <span style={statusBadge('active')}>Active</span>
@@ -966,8 +990,13 @@ function SubmitClaim({ currentUser, userProfile, policies, claims, addAudit, set
 }
 
 function TrackClaims({ claims, loading }) {
-  const steps = ['Submitted', 'Under Review', 'Decision']
-  const getStep = s => s === 'pending' ? 1 : s === 'approved' || s === 'rejected' ? 2 : 0
+  const steps = ['Submitted', 'Under Review', 'Pending Auth', 'Decision']
+const getStep = s => {
+  if (s === 'pending') return 1
+  if (s === 'recommended_approval') return 2
+  if (s === 'approved' || s === 'rejected') return 3
+  return 0
+}
   return (
     <div>
       <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>Track Claims</div>
@@ -994,6 +1023,319 @@ function TrackClaims({ claims, loading }) {
           </div>
         </div>
       ))}
+    </div>
+  )
+}
+
+function InitiatorDashboard({ currentUser, userProfile, view, setView, addAudit }) {
+  const [claims, setClaims] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchClaims = async () => {
+      const snap = await getDocs(query(collection(db, 'claims'), orderBy('createdAt', 'desc')))
+      setClaims(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+      setLoading(false)
+    }
+    fetchClaims()
+  }, [view])
+
+  const handleInitiatorDecision = async (claimId, decision) => {
+    if (decision === 'rejected') {
+      await updateDoc(doc(db, 'claims', claimId), {
+        status: 'rejected',
+        initiatorId: currentUser.uid,
+        initiatorName: userProfile.name,
+        initiatorAction: 'rejected',
+        initiatorAt: serverTimestamp()
+      })
+      setClaims(prev => prev.map(c => c.id === claimId ? { ...c, status: 'rejected' } : c))
+      await addAudit(`Initiator rejected claim ${claimId}`, 'claim')
+    } else {
+      await updateDoc(doc(db, 'claims', claimId), {
+        status: 'recommended_approval',
+        initiatorId: currentUser.uid,
+        initiatorName: userProfile.name,
+        initiatorAction: 'recommended_approval',
+        initiatorAt: serverTimestamp()
+      })
+      setClaims(prev => prev.map(c => c.id === claimId ? { ...c, status: 'recommended_approval' } : c))
+      await addAudit(`Initiator recommended approval for claim ${claimId}`, 'claim')
+    }
+  }
+
+  const pending = claims.filter(c => c.status === 'pending')
+  const recommended = claims.filter(c => c.status === 'recommended_approval')
+  const flagged = claims.filter(c => c.fraudScore > 60)
+
+  if (view === 'alerts') return (
+    <div>
+      <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>Fraud Alerts</div>
+      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>High-risk claims flagged by fraud detection</div>
+      {flagged.length === 0 ? <div style={S.alertSuccess}>✓ No fraud alerts at this time.</div> : flagged.map(c => (
+        <div key={c.id} style={S.card}>
+          <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: 12, marginBottom: 12 }}>
+            <div style={{ fontWeight: 600, color: '#991b1b' }}>🚨 HIGH FRAUD RISK — Score: {c.fraudScore}/100</div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: 13 }}>
+            <div><span style={{ color: '#64748b' }}>Customer: </span>{c.userName}</div>
+            <div><span style={{ color: '#64748b' }}>Amount: </span>€{c.amount}</div>
+            <div><span style={{ color: '#64748b' }}>Ref: </span>{c.claimRef}</div>
+            <div><span style={{ color: '#64748b' }}>Status: </span>{c.status}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+
+  if (view === 'review') return (
+    <div>
+      <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>Review Claims</div>
+      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>Pending claims awaiting your initial review</div>
+      {loading ? <div style={S.card}><div style={{ color: '#94a3b8' }}>Loading...</div></div> :
+        claims.filter(c => c.status === 'pending').length === 0 ?
+          <div style={S.alertSuccess}>✓ No pending claims to review.</div> :
+          claims.filter(c => c.status === 'pending').map(c => (
+            <div key={c.id} style={S.card}>
+              {c.fraudScore > 60 && (
+                <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: 10, marginBottom: 12, fontSize: 13, color: '#991b1b' }}>
+                  🚨 High Fraud Risk ({c.fraudScore}/100) — Review carefully
+                </div>
+              )}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 }}>
+                <div>
+                  <div style={{ fontWeight: 600 }}>{c.claimRef} — {c.type}</div>
+                  <div style={{ fontSize: 12, color: '#64748b' }}>By {c.userName}</div>
+                </div>
+                <span style={statusBadge(c.status)}>{c.status}</span>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: 13, marginBottom: 12 }}>
+                <div><span style={{ color: '#64748b' }}>Description: </span>{c.description}</div>
+                <div><span style={{ color: '#64748b' }}>Amount: </span>€{c.amount}</div>
+                <div><span style={{ color: '#64748b' }}>Fraud Score: </span>
+                  <span style={{ fontWeight: 600, color: c.fraudScore > 60 ? '#991b1b' : c.fraudScore > 30 ? '#b45309' : '#15803d' }}>{c.fraudScore}/100</span>
+                </div>
+                <div><span style={{ color: '#64748b' }}>Declaration: </span>{c.acknowledged ? '✓ Signed' : '✗ Not signed'}</div>
+              </div>
+              <div style={{ background: '#f8fafc', borderRadius: 8, padding: 10, marginBottom: 12, fontSize: 12, color: '#64748b' }}>
+                <strong>Note:</strong> Rejecting is final. Recommending approval sends to Authorizer for second level sign-off.
+              </div>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button style={{ ...S.btnSuccess, padding: '8px 20px' }} onClick={() => handleInitiatorDecision(c.id, 'recommended_approval')}>
+                  ✓ Recommend Approval
+                </button>
+                <button style={{ ...S.btnDanger, padding: '8px 20px' }} onClick={() => handleInitiatorDecision(c.id, 'rejected')}>
+                  ✗ Reject (Final)
+                </button>
+              </div>
+            </div>
+          ))
+      }
+    </div>
+  )
+
+  return (
+    <div>
+      <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>Initiator Dashboard</div>
+      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>First level claims review — recommendations go to Authorizer for final sign-off</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
+        {[
+          { label: 'Total Claims', val: claims.length, color: '#1a1a2e' },
+          { label: 'Awaiting Review', val: pending.length, color: '#b45309' },
+          { label: 'Pending Authorizer', val: recommended.length, color: '#7c3aed' },
+          { label: 'High Risk', val: flagged.length, color: '#991b1b' }
+        ].map(s => (
+          <div key={s.label} style={{ background: 'white', borderRadius: 10, border: '1px solid #e2e8f0', padding: 16, textAlign: 'center' }}>
+            <div style={{ fontSize: 28, fontWeight: 700, color: s.color }}>{s.val}</div>
+            <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+      {flagged.filter(c => c.status === 'pending').length > 0 && (
+        <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: 14, marginBottom: 16, display: 'flex', gap: 10 }}>
+          <span>🚨</span>
+          <div>
+            <div style={{ fontWeight: 600, color: '#991b1b' }}>Fraud Alert — {flagged.filter(c => c.status === 'pending').length} high-risk claim(s) need review</div>
+            <div style={{ fontSize: 12, color: '#b91c1c', marginTop: 2 }}>{flagged.filter(c => c.status === 'pending').map(c => c.claimRef).join(', ')}</div>
+          </div>
+        </div>
+      )}
+      <div style={S.card}>
+        <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 12 }}>Claims Queue</div>
+        {loading ? <div style={{ color: '#94a3b8' }}>Loading...</div> : (
+          <table style={S.table}>
+            <thead>
+              <tr>{['Ref', 'Customer', 'Amount', 'Fraud Score', 'Status', 'Action'].map(h => <th key={h} style={S.th}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {claims.map(c => (
+                <tr key={c.id}>
+                  <td style={{ ...S.td, fontWeight: 600 }}>{c.claimRef}</td>
+                  <td style={S.td}>{c.userName}</td>
+                  <td style={S.td}>€{c.amount}</td>
+                  <td style={{ ...S.td, fontWeight: 600, color: c.fraudScore > 60 ? '#991b1b' : c.fraudScore > 30 ? '#b45309' : '#15803d' }}>{c.fraudScore}/100</td>
+                  <td style={S.td}>
+                    <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600,
+                      background: c.status === 'recommended_approval' ? '#f3e8ff' : c.status === 'approved' ? '#dcfce7' : c.status === 'rejected' ? '#fef2f2' : '#fef3c7',
+                      color: c.status === 'recommended_approval' ? '#7c3aed' : c.status === 'approved' ? '#15803d' : c.status === 'rejected' ? '#991b1b' : '#b45309' }}>
+                      {c.status === 'recommended_approval' ? 'Pending Authorizer' : c.status.charAt(0).toUpperCase() + c.status.slice(1)}
+                    </span>
+                  </td>
+                  <td style={S.td}>
+                    {c.status === 'pending' && (
+                      <div style={{ display: 'flex', gap: 4 }}>
+                        <button style={S.btnSuccess} onClick={() => handleInitiatorDecision(c.id, 'recommended_approval')}>Recommend</button>
+                        <button style={S.btnDanger} onClick={() => handleInitiatorDecision(c.id, 'rejected')}>Reject</button>
+                      </div>
+                    )}
+                    {c.status === 'recommended_approval' && <span style={{ fontSize: 12, color: '#7c3aed' }}>Awaiting authorizer</span>}
+                    {c.status === 'approved' && <span style={{ fontSize: 12, color: '#15803d' }}>✓ Approved</span>}
+                    {c.status === 'rejected' && <span style={{ fontSize: 12, color: '#991b1b' }}>✗ Rejected</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function AuthorizerDashboard({ currentUser, userProfile, view, addAudit }) {
+  const [claims, setClaims] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchClaims = async () => {
+      const snap = await getDocs(query(collection(db, 'claims'), orderBy('createdAt', 'desc')))
+      setClaims(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+      setLoading(false)
+    }
+    fetchClaims()
+  }, [view])
+
+  const handleAuthorizerDecision = async (claimId, decision) => {
+    await updateDoc(doc(db, 'claims', claimId), {
+      status: decision,
+      authorizerId: currentUser.uid,
+      authorizerName: userProfile.name,
+      authorizerAction: decision,
+      authorizerAt: serverTimestamp()
+    })
+    setClaims(prev => prev.map(c => c.id === claimId ? { ...c, status: decision } : c))
+    await addAudit(`Authorizer ${decision === 'approved' ? 'approved' : 'rejected'} claim ${claimId}`, 'claim')
+  }
+
+  const pendingAuth = claims.filter(c => c.status === 'recommended_approval')
+  const approved = claims.filter(c => c.status === 'approved')
+  const rejected = claims.filter(c => c.status === 'rejected')
+
+  if (view === 'authorize') return (
+    <div>
+      <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>Authorize Claims</div>
+      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>Claims recommended by Initiator — your decision is final</div>
+      {loading ? <div style={S.card}><div style={{ color: '#94a3b8' }}>Loading...</div></div> :
+        pendingAuth.length === 0 ?
+          <div style={S.alertInfo}>No claims pending your authorization at this time.</div> :
+          pendingAuth.map(c => (
+            <div key={c.id} style={S.card}>
+              <div style={{ background: '#f3e8ff', border: '1px solid #d8b4fe', borderRadius: 8, padding: 10, marginBottom: 12 }}>
+                <div style={{ fontWeight: 600, color: '#7c3aed', fontSize: 13 }}>
+                  ✓ Recommended for approval by {c.initiatorName}
+                </div>
+                <div style={{ fontSize: 11, color: '#6d28d9', marginTop: 2 }}>
+                  Your decision is final — approve to complete payout or reject to close claim
+                </div>
+              </div>
+              {c.fraudScore > 60 && (
+                <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: 10, marginBottom: 12, fontSize: 13, color: '#991b1b' }}>
+                  🚨 High Fraud Risk ({c.fraudScore}/100) — Review carefully before authorizing
+                </div>
+              )}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 }}>
+                <div>
+                  <div style={{ fontWeight: 600 }}>{c.claimRef} — {c.type}</div>
+                  <div style={{ fontSize: 12, color: '#64748b' }}>Submitted by {c.userName}</div>
+                </div>
+                <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600, background: '#f3e8ff', color: '#7c3aed' }}>Pending Authorization</span>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: 13, marginBottom: 12 }}>
+                <div><span style={{ color: '#64748b' }}>Description: </span>{c.description}</div>
+                <div><span style={{ color: '#64748b' }}>Claim Amount: </span>€{c.amount}</div>
+                <div><span style={{ color: '#64748b' }}>Fraud Score: </span>
+                  <span style={{ fontWeight: 600, color: c.fraudScore > 60 ? '#991b1b' : c.fraudScore > 30 ? '#b45309' : '#15803d' }}>{c.fraudScore}/100</span>
+                </div>
+                <div><span style={{ color: '#64748b' }}>Declaration: </span>{c.acknowledged ? '✓ Signed' : '✗ Not signed'}</div>
+              </div>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button style={{ ...S.btnSuccess, padding: '8px 24px', fontSize: 13 }} onClick={() => handleAuthorizerDecision(c.id, 'approved')}>
+                  ✓ Authorize & Approve (Final)
+                </button>
+                <button style={{ ...S.btnDanger, padding: '8px 24px', fontSize: 13 }} onClick={() => handleAuthorizerDecision(c.id, 'rejected')}>
+                  ✗ Reject (Final)
+                </button>
+              </div>
+            </div>
+          ))
+      }
+    </div>
+  )
+
+  return (
+    <div>
+      <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>Authorizer Dashboard</div>
+      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>Second level authorization — final sign-off on approved claims</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
+        {[
+          { label: 'Pending Authorization', val: pendingAuth.length, color: '#7c3aed' },
+          { label: 'Total Claims', val: claims.length, color: '#1a1a2e' },
+          { label: 'Approved', val: approved.length, color: '#15803d' },
+          { label: 'Rejected', val: rejected.length, color: '#991b1b' }
+        ].map(s => (
+          <div key={s.label} style={{ background: 'white', borderRadius: 10, border: '1px solid #e2e8f0', padding: 16, textAlign: 'center' }}>
+            <div style={{ fontSize: 28, fontWeight: 700, color: s.color }}>{s.val}</div>
+            <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+      {pendingAuth.length > 0 && (
+        <div style={{ background: '#f3e8ff', border: '1px solid #d8b4fe', borderRadius: 8, padding: 14, marginBottom: 16 }}>
+          <div style={{ fontWeight: 600, color: '#7c3aed' }}>
+            {pendingAuth.length} claim(s) awaiting your final authorization
+          </div>
+          <div style={{ fontSize: 12, color: '#6d28d9', marginTop: 2 }}>
+            {pendingAuth.map(c => c.claimRef).join(', ')}
+          </div>
+        </div>
+      )}
+      <div style={S.card}>
+        <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 12 }}>All Claims</div>
+        {loading ? <div style={{ color: '#94a3b8' }}>Loading...</div> : (
+          <table style={S.table}>
+            <thead>
+              <tr>{['Ref', 'Customer', 'Amount', 'Initiator', 'Status'].map(h => <th key={h} style={S.th}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {claims.map(c => (
+                <tr key={c.id}>
+                  <td style={{ ...S.td, fontWeight: 600 }}>{c.claimRef}</td>
+                  <td style={S.td}>{c.userName}</td>
+                  <td style={S.td}>€{c.amount}</td>
+                  <td style={{ ...S.td, fontSize: 12 }}>{c.initiatorName || '—'}</td>
+                  <td style={S.td}>
+                    <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600,
+                      background: c.status === 'recommended_approval' ? '#f3e8ff' : c.status === 'approved' ? '#dcfce7' : c.status === 'rejected' ? '#fef2f2' : '#fef3c7',
+                      color: c.status === 'recommended_approval' ? '#7c3aed' : c.status === 'approved' ? '#15803d' : c.status === 'rejected' ? '#991b1b' : '#b45309' }}>
+                      {c.status === 'recommended_approval' ? 'Pending Authorization' : c.status.charAt(0).toUpperCase() + c.status.slice(1)}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
     </div>
   )
 }
@@ -1234,22 +1576,51 @@ function AdminDashboard({ currentUser, userProfile, view, addAudit }) {
     </div>
   )
 
-  if (view === 'users') return (
+if (view === 'users') return (
     <div>
       <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>User Management</div>
-      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>All registered users from Firestore</div>
+      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>Manage user accounts — enable or disable profiles</div>
       <div style={S.card}>
         {loading ? <div style={{ color: '#94a3b8' }}>Loading...</div> : (
           <table style={S.table}>
-            <thead><tr>{['Name', 'Email', 'Role', 'MFA', 'Status'].map(h => <th key={h} style={S.th}>{h}</th>)}</tr></thead>
+            <thead>
+              <tr>{['Name', 'Email', 'Role', 'MFA', 'Status', 'Action'].map(h => <th key={h} style={S.th}>{h}</th>)}</tr>
+            </thead>
             <tbody>
               {users.map(u => (
-                <tr key={u.id}>
+                <tr key={u.id} style={{ opacity: u.status === 'disabled' ? 0.6 : 1 }}>
                   <td style={{ ...S.td, fontWeight: 600 }}>{u.name}</td>
                   <td style={{ ...S.td, color: '#64748b' }}>{u.email}</td>
-                  <td style={S.td}><span style={roleBadge(u.role)}>{u.role === 'officer' ? 'Claims Officer' : u.role?.charAt(0).toUpperCase() + u.role?.slice(1)}</span></td>
+                  <td style={S.td}>
+                    <span style={roleBadge(u.role)}>
+                      {u.role === 'officer_initiator' ? 'Initiator' :
+                       u.role === 'officer_authorizer' ? 'Authorizer' :
+                       u.role === 'admin' ? 'Administrator' :
+                       u.role === 'customer' ? 'Customer' : u.role}
+                    </span>
+                  </td>
                   <td style={{ ...S.td, fontWeight: 600, color: '#15803d' }}>✓ Enabled</td>
-                  <td style={S.td}><span style={statusBadge('active')}>Active</span></td>
+                  <td style={S.td}>
+                    <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600, background: u.status === 'disabled' ? '#fef2f2' : '#dcfce7', color: u.status === 'disabled' ? '#991b1b' : '#15803d' }}>
+                      {u.status === 'disabled' ? 'Disabled' : 'Active'}
+                    </span>
+                  </td>
+                  <td style={S.td}>
+                    {u.role !== 'admin' ? (
+                      <button
+                        style={{ padding: '4px 12px', borderRadius: 6, border: 'none', cursor: 'pointer', fontSize: 11, fontWeight: 500, background: u.status === 'disabled' ? '#dcfce7' : '#fef2f2', color: u.status === 'disabled' ? '#15803d' : '#991b1b' }}
+                        onClick={async () => {
+                          const newStatus = u.status === 'disabled' ? 'active' : 'disabled'
+                          await updateDoc(doc(db, 'users', u.id), { status: newStatus })
+                          setUsers(prev => prev.map(x => x.id === u.id ? { ...x, status: newStatus } : x))
+                        }}
+                      >
+                        {u.status === 'disabled' ? 'Enable' : 'Disable'}
+                      </button>
+                    ) : (
+                      <span style={{ fontSize: 11, color: '#94a3b8' }}>Protected</span>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -1261,15 +1632,21 @@ function AdminDashboard({ currentUser, userProfile, view, addAudit }) {
 
   return (
     <div>
-      <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>Admin Dashboard</div>
-      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>Live system overview — all data from Firestore</div>
+     <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 4, color: '#0f1923', letterSpacing: '-0.5px' }}>Admin Dashboard 🛡️</div>
+<div style={{ fontSize: 14, color: '#64748b', marginBottom: 24 }}>Live system overview — all data from Firestore</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
-        {[{ label: 'Registered Users', val: users.length, color: '#4f46e5' }, { label: 'Active Policies', val: policies.filter(p => p.status === 'active').length, color: '#15803d' }, { label: 'Pending Claims', val: claims.filter(c => c.status === 'pending').length, color: '#b45309' }, { label: 'Open Incidents', val: incidents.filter(i => !i.resolved).length, color: '#991b1b' }].map(s => (
-          <div key={s.label} style={{ background: 'white', borderRadius: 10, border: '1px solid #e2e8f0', padding: 16, textAlign: 'center' }}>
-            <div style={{ fontSize: 28, fontWeight: 700, color: s.color }}>{s.val}</div>
-            <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>{s.label}</div>
-          </div>
-        ))}
+        {[
+  { label: 'Registered Users', val: users.length, color: '#0d9488', icon: '👥', bg: 'linear-gradient(135deg, #0f1923 0%, #0d3d36 100%)' },
+  { label: 'Active Policies', val: policies.filter(p => p.status === 'active').length, color: '#10b981', icon: '📋', bg: 'linear-gradient(135deg, #0f1923 0%, #064e3b 100%)' },
+  { label: 'Pending Claims', val: claims.filter(c => c.status === 'pending').length, color: '#f59e0b', icon: '⏳', bg: 'linear-gradient(135deg, #0f1923 0%, #3d2f00 100%)' },
+  { label: 'Open Incidents', val: incidents.filter(i => !i.resolved).length, color: '#ef4444', icon: '🚨', bg: 'linear-gradient(135deg, #0f1923 0%, #3d0f0f 100%)' }
+].map(s => (
+  <div key={s.label} style={{ background: s.bg, borderRadius: 16, border: '1px solid rgba(20,184,166,0.15)', padding: 20, textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
+    <div style={{ fontSize: 24, marginBottom: 8 }}>{s.icon}</div>
+    <div style={{ fontSize: 32, fontWeight: 800, color: s.color }}>{s.val}</div>
+    <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 4, letterSpacing: '0.3px' }}>{s.label}</div>
+  </div>
+))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         <div style={S.card}>
