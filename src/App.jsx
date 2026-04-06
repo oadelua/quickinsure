@@ -808,16 +808,17 @@ function BuyPolicy({ currentUser, userProfile, addAudit, setView }) {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 }}>
               <div>
                 <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Expiry</label>
-                <input
-                  style={{...S.input, color: '#1a1a2e', background: 'white'}} value={payment.expiry}
-                  onChange={e => {
-                    let val = e.target.value.replace(/\D/g, '').slice(0, 4)
-                    if (val.length >= 2) val = val.slice(0, 2) + '/' + val.slice(2)
-                    setPayment(p => ({ ...p, expiry: val }))
-                  }}
-                  placeholder="MM/YY"
-                  maxLength={5}
-                />
+               <input 
+  style={{ width: '100%', padding: '11px 14px', border: '1.5px solid #e2e8f0', borderRadius: 10, fontSize: 14, outline: 'none', boxSizing: 'border-box', color: '#1a1a2e', background: 'white' }} 
+  value={payment.expiry}
+  onChange={e => {
+    let val = e.target.value.replace(/\D/g, '').slice(0, 4)
+    if (val.length >= 2) val = val.slice(0, 2) + '/' + val.slice(2)
+    setPayment(p => ({ ...p, expiry: val }))
+  }}
+  placeholder="MM/YY"
+  maxLength={5}
+/>
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>CVV</label>
