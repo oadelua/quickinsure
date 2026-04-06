@@ -173,7 +173,7 @@ export default function App() {
   return (
     <div style={S.app}>
       {currentUser && userProfile && otpVerified && (
-  <div style={S.demoBanner}>
+        <div style={S.demoBanner}>
           <span style={{ color: '#94a3b8', fontWeight: 600 }}>QuickInsure ICMS</span>
           <span style={{ color: '#4f46e5' }}>|</span>
           <span style={{ color: '#94a3b8' }}>Logged in as: <span style={{ color: 'white' }}>{userProfile.name}</span></span>
@@ -190,17 +190,17 @@ export default function App() {
           <div style={{ width: 40, height: 40, background: 'linear-gradient(135deg, #0d9488 0%, #0f766e 100%)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, color: 'white', fontSize: 15, boxShadow: '0 4px 12px rgba(13,148,136,0.4)' }}>QI</div>
           <div>
             <div style={{ fontSize: 19, fontWeight: 800, color: 'white', letterSpacing: '-0.3px' }}>QuickInsure</div>
-<div style={{ fontSize: 11, color: 'rgba(20,184,166,0.8)', letterSpacing: '0.5px', textTransform: 'uppercase' }}>InsureTech Platform</div>
+            <div style={{ fontSize: 11, color: 'rgba(20,184,166,0.8)', letterSpacing: '0.5px', textTransform: 'uppercase' }}>InsureTech Platform</div>
           </div>
         </div>
         {currentUser && userProfile && otpVerified && (
-  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={roleBadge(userProfile.role)}>
-{userProfile.role === 'officer_initiator' ? 'Claims Officer (Initiator)' :
- userProfile.role === 'officer_authorizer' ? 'Claims Officer (Authorizer)' :
- userProfile.role === 'admin' ? 'Administrator' :
- userProfile.role === 'customer' ? 'Customer' : userProfile.role}       
-      </span>
+              {userProfile.role === 'officer_initiator' ? 'Claims Officer (Initiator)' :
+                userProfile.role === 'officer_authorizer' ? 'Claims Officer (Authorizer)' :
+                  userProfile.role === 'admin' ? 'Administrator' :
+                    userProfile.role === 'customer' ? 'Customer' : userProfile.role}
+            </span>
             <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600, background: '#dcfce7', color: '#15803d' }}>🔒 Secured</span>
             <button onClick={() => setShowToken(s => !s)} style={{ padding: '5px 12px', borderRadius: 8, border: '1px solid #334155', background: 'transparent', color: '#94a3b8', fontSize: 12, cursor: 'pointer' }}>JWT Token</button>
             <button onClick={handleLogout} style={{ padding: '5px 12px', borderRadius: 8, border: 'none', background: '#ef4444', color: 'white', fontSize: 12, cursor: 'pointer' }}>Logout</button>
@@ -222,9 +222,9 @@ export default function App() {
           <Sidebar role={userProfile?.role} view={view} setView={setView} />
           <div style={S.content}>
             {userProfile?.role === 'customer' && <CustomerDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
-{userProfile?.role === 'officer_initiator' && <InitiatorDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
-{userProfile?.role === 'officer_authorizer' && <AuthorizerDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
-{userProfile?.role === 'admin' && <AdminDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
+            {userProfile?.role === 'officer_initiator' && <InitiatorDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
+            {userProfile?.role === 'officer_authorizer' && <AuthorizerDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
+            {userProfile?.role === 'admin' && <AdminDashboard currentUser={currentUser} userProfile={userProfile} view={view} setView={setView} addAudit={addAudit} />}
           </div>
         </div>
       )}
@@ -351,7 +351,7 @@ function AuthPage({ otpVerified, setOtpVerified }) {
   }
 
   const center = { display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 'calc(100vh - 57px)', background: 'linear-gradient(135deg, #0f1923 0%, #0d3d36 50%, #0f1923 100%)', padding: 24, position: 'relative', overflow: 'hidden' }
-const box = { background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)', borderRadius: 24, border: '1px solid rgba(20,184,166,0.3)', padding: 36, width: '100%', maxWidth: 440, position: 'relative', zIndex: 1 }
+  const box = { background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)', borderRadius: 24, border: '1px solid rgba(20,184,166,0.3)', padding: 36, width: '100%', maxWidth: 440, position: 'relative', zIndex: 1 }
 
   if (mfaStep) return (
     <div style={center}>
@@ -384,15 +384,15 @@ const box = { background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)'
         {error && <div style={S.alertError}>{error}</div>}
         <div style={{ marginBottom: 14 }}>
           <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5, color: 'rgba(255,255,255,0.7)' }}>
-  Enter 6-digit verification code
-</label>
+            Enter 6-digit verification code
+          </label>
           <input
-  style={{ ...S.input, fontSize: 22, letterSpacing: 8, textAlign: 'center', background: 'rgba(255,255,255,0.08)', border: '1.5px solid rgba(20,184,166,0.3)', color: 'white', borderRadius: 10 }}
-  maxLength={6}
-  value={mfaInput}
-  onChange={e => setMfaInput(e.target.value)}
-  placeholder="000000"
-/>
+            style={{ ...S.input, fontSize: 22, letterSpacing: 8, textAlign: 'center', background: 'rgba(255,255,255,0.08)', border: '1.5px solid rgba(20,184,166,0.3)', color: 'white', borderRadius: 10 }}
+            maxLength={6}
+            value={mfaInput}
+            onChange={e => setMfaInput(e.target.value)}
+            placeholder="000000"
+          />
           <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4, textAlign: 'center' }}>
             Code expires in 10 minutes
           </div>
@@ -479,11 +479,11 @@ const box = { background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)'
             <div style={{ marginBottom: 14 }}>
               <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Account Role</label>
               <select style={{ ...S.select, color: '#1a1a2e', background: 'white' }} value={role} onChange={e => setRole(e.target.value)}>
-  <option value="customer">Customer</option>
-  <option value="officer_initiator">Claims Officer (Initiator)</option>
-  <option value="officer_authorizer">Claims Officer (Authorizer)</option>
-  <option value="admin">Administrator</option>
-</select>
+                <option value="customer">Customer</option>
+                <option value="officer_initiator">Claims Officer (Initiator)</option>
+                <option value="officer_authorizer">Claims Officer (Authorizer)</option>
+                <option value="admin">Administrator</option>
+              </select>
               <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 3 }}>In production, Officer and Admin roles are assigned by system administrators only.</div>
             </div>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: '#f8fafc', padding: 12, borderRadius: 8, marginBottom: 14 }}>
@@ -500,38 +500,76 @@ const box = { background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)'
     </div>
   )
 
+
   return (
-    <div style={center}>
-      <div style={{ position: 'absolute', width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(13,148,136,0.15) 0%, transparent 70%)', top: '-100px', right: '-100px', pointerEvents: 'none' }}/>
-      <div style={{ position: 'absolute', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(13,148,136,0.1) 0%, transparent 70%)', bottom: '-80px', left: '-80px', pointerEvents: 'none' }}/>
-      <div style={box}>
-        <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div style={{ width: 64, height: 64, background: 'linear-gradient(135deg, #0d9488 0%, #0f766e 100%)', borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: 26, color: 'white', fontWeight: 800, boxShadow: '0 8px 32px rgba(13,148,136,0.4)' }}>QI</div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: 'white', letterSpacing: '-0.5px' }}>Welcome to QuickInsure</div>
-          <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', marginTop: 6 }}>Secure micro-insurance platform</div>
+    <div style={{ display: 'flex', minHeight: 'calc(100vh - 57px)', background: '#0f1923' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '60px 64px', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', width: 600, height: 600, borderRadius: '50%', background: 'radial-gradient(circle, rgba(13,148,136,0.12) 0%, transparent 70%)', top: '-150px', left: '-150px', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(13,148,136,0.08) 0%, transparent 70%)', bottom: '-100px', right: '-50px', pointerEvents: 'none' }} />
+
+        <div style={{ marginBottom: 24 }}>
+          <div style={{ fontSize: 48, fontWeight: 900, color: 'white', lineHeight: 1.1, letterSpacing: '-1px', marginBottom: 16 }}>
+            Insurance,<br />
+            <span style={{ color: '#0d9488' }}>instant</span> and<br />
+            secure.
+          </div>
+          <div style={{ fontSize: 16, color: 'rgba(255,255,255,0.5)', lineHeight: 1.7, maxWidth: 380 }}>
+            Micro-insurance for the modern world. Protect your gadgets and travels with instant coverage, powered by enterprise-grade security.
+          </div>
         </div>
-        {locked && <div style={S.alertError}>🔒 Account locked. Too many failed attempts. Contact admin@quickinsure.com</div>}
-        {!locked && error && <div style={S.alertError}>{error}</div>}
-        {attempts > 0 && !locked && <div style={S.alertWarning}>⚠ Rate limit: {3 - attempts} attempt(s) remaining before lockout</div>}
-        <div style={{ marginBottom: 12 }}>
-          <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5, color: 'rgba(255,255,255,0.7)' }}>Email Address</label>
-          <input style={{...S.input, background: 'rgba(255,255,255,0.08)', border: '1.5px solid rgba(20,184,166,0.3)', color: 'white', borderRadius: 10}} type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="your@email.com" disabled={locked} onKeyDown={e => e.key === 'Enter' && handleLogin()} />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 48 }}>
+          {[
+            { icon: '🔒', title: 'Bank-grade security', desc: 'AES-256 encryption + Email OTP on every login' },
+            { icon: '⚡', title: 'Instant coverage', desc: 'Policies activate the moment you pay' },
+            { icon: '🛡️', title: 'GDPR compliant', desc: 'Your data protected under ISO 27001 & NIST' },
+          ].map(f => (
+            <div key={f.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
+              <div style={{ width: 40, height: 40, background: 'rgba(13,148,136,0.15)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0, border: '1px solid rgba(13,148,136,0.2)' }}>{f.icon}</div>
+              <div>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'white', marginBottom: 2 }}>{f.title}</div>
+                <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{f.desc}</div>
+              </div>
+            </div>
+          ))}
         </div>
-        <div style={{ marginBottom: 14 }}>
-          <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5, color: 'rgba(255,255,255,0.7)' }}>Password</label>
-          <input style={{...S.input, background: 'rgba(255,255,255,0.08)', border: '1.5px solid rgba(20,184,166,0.3)', color: 'white', borderRadius: 10}} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" disabled={locked} onKeyDown={e => e.key === 'Enter' && handleLogin()} />
-          {password && <div style={{ height: 4, borderRadius: 2, marginTop: 4, background: strength === 'strong' ? '#10b981' : strength === 'medium' ? '#f59e0b' : '#ef4444', width: strength === 'strong' ? '100%' : strength === 'medium' ? '66%' : '33%' }} />}
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {['GDPR Compliant', 'ISO 27001', 'NIST CSF', 'AES-256'].map(badge => (
+            <div key={badge} style={{ padding: '6px 14px', background: 'rgba(13,148,136,0.1)', border: '1px solid rgba(13,148,136,0.25)', borderRadius: 20, fontSize: 11, color: 'rgba(20,184,166,0.8)', fontWeight: 500 }}>{badge}</div>
+          ))}
         </div>
-        <button style={{ ...S.btnPrimary, opacity: locked || !email || !password || loading ? 0.5 : 1 }} onClick={handleLogin} disabled={locked || !email || !password || loading}>
-          {loading ? 'Signing in...' : 'Sign In Securely'}
-        </button>
-        <button style={{...S.btnSecondary, background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.8)', border: '1.5px solid rgba(255,255,255,0.15)'}} onClick={() => setMode('register')}>Create New Account</button>
-        <div style={{ background: 'rgba(13,148,136,0.1)', border: '1px solid rgba(20,184,166,0.2)', borderRadius: 10, padding: 14, fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 10 }}>
-  <div style={{ marginBottom: 5, display: 'flex', alignItems: 'center', gap: 8 }}><span style={{ color: '#0d9488' }}>✓</span> Passwords hashed by Firebase Auth — never stored in plain text</div>
-  <div style={{ marginBottom: 5, display: 'flex', alignItems: 'center', gap: 8 }}><span style={{ color: '#0d9488' }}>✓</span> Email OTP verification on every login</div>
-  <div style={{ marginBottom: 5, display: 'flex', alignItems: 'center', gap: 8 }}><span style={{ color: '#0d9488' }}>✓</span> Account lockout after 3 failed attempts</div>
-  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span style={{ color: '#0d9488' }}>✓</span> GDPR compliant data handling</div>
-</div>
+      </div>
+      <div style={{ width: 480, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40, background: 'rgba(255,255,255,0.02)', borderLeft: '1px solid rgba(20,184,166,0.1)' }}>
+        <div style={{ width: '100%', maxWidth: 400 }}>
+          <div style={{ marginBottom: 32 }}>
+            <div style={{ fontSize: 24, fontWeight: 800, color: 'white', marginBottom: 6 }}>Welcome back</div>
+            <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.4)' }}>Sign in to your account to continue</div>
+          </div>
+          {locked && <div style={S.alertError}>🔒 Account locked. Contact admin@quickinsure.com</div>}
+          {!locked && error && <div style={S.alertError}>{error}</div>}
+          {attempts > 0 && !locked && <div style={S.alertWarning}>⚠ {3 - attempts} attempt(s) remaining before lockout</div>}
+          <div style={{ marginBottom: 14 }}>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6, color: 'rgba(255,255,255,0.6)' }}>Email Address</label>
+            <input style={{ ...S.input, background: 'rgba(255,255,255,0.06)', border: '1.5px solid rgba(20,184,166,0.2)', color: 'white', borderRadius: 10 }} type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="your@email.com" disabled={locked} onKeyDown={e => e.key === 'Enter' && handleLogin()} />
+          </div>
+          <div style={{ marginBottom: 20 }}>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6, color: 'rgba(255,255,255,0.6)' }}>Password</label>
+            <input style={{ ...S.input, background: 'rgba(255,255,255,0.06)', border: '1.5px solid rgba(20,184,166,0.2)', color: 'white', borderRadius: 10 }} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" disabled={locked} onKeyDown={e => e.key === 'Enter' && handleLogin()} />
+            {password && <div style={{ height: 3, borderRadius: 2, marginTop: 6, background: strength === 'strong' ? '#10b981' : strength === 'medium' ? '#f59e0b' : '#ef4444', width: strength === 'strong' ? '100%' : strength === 'medium' ? '66%' : '33%', transition: 'all 0.3s' }} />}
+          </div>
+          <button style={{ ...S.btnPrimary, marginBottom: 12 }} onClick={handleLogin} disabled={locked || !email || !password || loading}>
+            {loading ? 'Signing in...' : '🔐 Sign In Securely'}
+          </button>
+          <button style={{ ...S.btnSecondary, background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.6)', border: '1.5px solid rgba(255,255,255,0.1)' }} onClick={() => setMode('register')}>
+            Create New Account
+          </button>
+          <div style={{ marginTop: 24, padding: 16, background: 'rgba(13,148,136,0.08)', border: '1px solid rgba(13,148,136,0.15)', borderRadius: 10 }}>
+            {['Passwords hashed — never stored in plain text', 'Email OTP verification on every login', 'Account lockout after 3 failed attempts', 'GDPR compliant data handling'].map(item => (
+              <div key={item} style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ color: '#0d9488' }}>✓</span>{item}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -547,12 +585,12 @@ function Sidebar({ role, view, setView }) {
   return (
     <div style={{ ...S.sidebar, display: 'flex', flexDirection: 'column', paddingTop: 24 }}>
       <div style={{ padding: '0 20px 20px', borderBottom: '1px solid rgba(20,184,166,0.15)', marginBottom: 8 }}>
-  <div style={{ fontSize: 10, color: 'rgba(20,184,166,0.6)', letterSpacing: '1.5px', textTransform: 'uppercase', fontWeight: 600 }}>Navigation</div>
-</div>
+        <div style={{ fontSize: 10, color: 'rgba(20,184,166,0.6)', letterSpacing: '1.5px', textTransform: 'uppercase', fontWeight: 600 }}>Navigation</div>
+      </div>
       {(items[role] || []).map(item => (
         <button key={item.id} onClick={() => setView(item.id)} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 20px', cursor: 'pointer', fontSize: 13, color: view === item.id ? '#0d9488' : 'rgba(255,255,255,0.5)', background: view === item.id ? 'rgba(13,148,136,0.1)' : 'transparent', border: 'none', borderLeft: view === item.id ? '3px solid #0d9488' : '3px solid transparent', width: '100%', textAlign: 'left', fontWeight: view === item.id ? 600 : 400, transition: 'all 0.2s' }}>
-  <span style={{ fontSize: 16, width: 20, textAlign: 'center' }}>{item.icon}</span>{item.label}
-</button>
+          <span style={{ fontSize: 16, width: 20, textAlign: 'center' }}>{item.icon}</span>{item.label}
+        </button>
       ))}
     </div>
   )
@@ -576,7 +614,7 @@ function CustomerDashboard({ currentUser, userProfile, view, setView, addAudit }
 
   if (view === 'buy') return <BuyPolicy currentUser={currentUser} userProfile={userProfile} setPolicies={setPolicies} addAudit={addAudit} setView={setView} />
   if (view === 'claims') return <SubmitClaim currentUser={currentUser} userProfile={userProfile} policies={policies} claims={claims} setClaims={setClaims} addAudit={addAudit} setView={setView} />
-  if (view === 'track') return <TrackClaims claims={claims} loading={loading} />
+  if (view === 'track') return <TrackClaims claims={claims} loading={loading} setView={setView} />
   if (view === 'policies') return <MyPolicies policies={policies} setView={setView} loading={loading} userProfile={userProfile} />
 
   const activePolicies = policies.filter(p => p.status === 'active')
@@ -586,20 +624,20 @@ function CustomerDashboard({ currentUser, userProfile, view, setView, addAudit }
   return (
     <div>
       <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 4, color: '#0f1923', letterSpacing: '-0.5px' }}>Welcome back, {userProfile.name.split(' ')[0]}! 👋</div>
-<div style={{ fontSize: 14, color: '#64748b', marginBottom: 24 }}>Here's your insurance overview</div>
+      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 24 }}>Here's your insurance overview</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
-       {[
-  { label: 'Active Policies', val: activePolicies.length, color: '#0d9488', icon: '📋', bg: 'linear-gradient(135deg, #0f1923 0%, #0d3d36 100%)' },
-  { label: 'Total Claims', val: claims.length, color: '#94a3b8', icon: '📁', bg: 'linear-gradient(135deg, #0f1923 0%, #1a2f3a 100%)' },
-  { label: 'Approved', val: approvedClaims.length, color: '#10b981', icon: '✅', bg: 'linear-gradient(135deg, #0f1923 0%, #064e3b 100%)' },
-  { label: 'Pending', val: pendingClaims.length, color: '#f59e0b', icon: '⏳', bg: 'linear-gradient(135deg, #0f1923 0%, #3d2f00 100%)' }
-].map(s => (
-  <div key={s.label} style={{ background: s.bg, borderRadius: 16, border: '1px solid rgba(20,184,166,0.15)', padding: 20, textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
-    <div style={{ fontSize: 24, marginBottom: 8 }}>{s.icon}</div>
-    <div style={{ fontSize: 32, fontWeight: 800, color: s.color }}>{s.val}</div>
-    <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 4, letterSpacing: '0.3px' }}>{s.label}</div>
-  </div>
-))}
+        {[
+          { label: 'Active Policies', val: activePolicies.length, color: '#0d9488', icon: '📋', bg: 'linear-gradient(135deg, #0f1923 0%, #0d3d36 100%)' },
+          { label: 'Total Claims', val: claims.length, color: '#94a3b8', icon: '📁', bg: 'linear-gradient(135deg, #0f1923 0%, #1a2f3a 100%)' },
+          { label: 'Approved', val: approvedClaims.length, color: '#10b981', icon: '✅', bg: 'linear-gradient(135deg, #0f1923 0%, #064e3b 100%)' },
+          { label: 'Pending', val: pendingClaims.length, color: '#f59e0b', icon: '⏳', bg: 'linear-gradient(135deg, #0f1923 0%, #3d2f00 100%)' }
+        ].map(s => (
+          <div key={s.label} style={{ background: s.bg, borderRadius: 16, border: '1px solid rgba(20,184,166,0.15)', padding: 20, textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
+            <div style={{ fontSize: 24, marginBottom: 8 }}>{s.icon}</div>
+            <div style={{ fontSize: 32, fontWeight: 800, color: s.color }}>{s.val}</div>
+            <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 4, letterSpacing: '0.3px' }}>{s.label}</div>
+          </div>
+        ))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         <div style={S.card}>
@@ -684,7 +722,10 @@ function BuyPolicy({ currentUser, userProfile, addAudit, setView }) {
       <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Policy Activated!</div>
       <div style={{ fontSize: 13, color: '#64748b', marginBottom: 16 }}>Your policy is live and saved to our secure database.</div>
       <div style={S.alertSuccess}>No card data stored. Transaction encrypted end-to-end. Policy saved to Firestore.</div>
-      <button style={{ ...S.btnPrimary, maxWidth: 200, margin: '12px auto 0' }} onClick={() => setView('policies')}>View My Policies</button>
+      <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 12 }}>
+  <button style={{ ...S.btnPrimary, maxWidth: 200 }} onClick={() => setView('policies')}>View My Policies</button>
+  <button style={{ ...S.btnSecondary, maxWidth: 200 }} onClick={() => setView('home')}>Back to Dashboard</button>
+</div>
     </div>
   )
 
@@ -711,7 +752,7 @@ function BuyPolicy({ currentUser, userProfile, addAudit, setView }) {
                 </div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Device Value (€)</label>
-                  <input style={S.input} type="number" value={gadgetData.value} onChange={e => setGadgetData(d => ({ ...d, value: e.target.value }))} placeholder="e.g. 1200" />
+                  <input style={{...S.input, color: '#1a1a2e', background: 'white'}} type="number" value={gadgetData.value} onChange={e => setGadgetData(d => ({ ...d, value: e.target.value }))} placeholder="e.g. 1200" />
                 </div>
                 <div style={{ marginBottom: 12 }}>
                   <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Coverage Duration</label>
@@ -761,15 +802,14 @@ function BuyPolicy({ currentUser, userProfile, addAudit, setView }) {
             <div style={S.alertInfo}>🔒 Payment secured by 256-bit TLS. Card data is never stored in our database.</div>
             <div style={{ marginBottom: 12 }}>
               <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Card Number</label>
-              <input style={S.input} value={payment.card} onChange={e => setPayment(p => ({ ...p, card: e.target.value.replace(/\D/g, '').slice(0, 16) }))} placeholder="•••• •••• •••• ••••" />
+              <input style={{...S.input, color: '#1a1a2e', background: 'white'}} value={payment.card} onChange={e => setPayment(p => ({ ...p, card: e.target.value.replace(/\D/g, '').slice(0, 16) }))} placeholder="•••• •••• •••• ••••" />
               {payment.card.length > 4 && <div style={{ fontSize: 12, color: '#64748b', marginTop: 3 }}>Masked: {'•'.repeat(Math.max(0, payment.card.length - 4)) + payment.card.slice(-4)}</div>}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 }}>
               <div>
                 <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Expiry</label>
                 <input
-                  style={S.input}
-                  value={payment.expiry}
+                  style={{...S.input, color: '#1a1a2e', background: 'white'}} value={payment.expiry}
                   onChange={e => {
                     let val = e.target.value.replace(/\D/g, '').slice(0, 4)
                     if (val.length >= 2) val = val.slice(0, 2) + '/' + val.slice(2)
@@ -781,7 +821,7 @@ function BuyPolicy({ currentUser, userProfile, addAudit, setView }) {
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>CVV</label>
-                <input style={S.input} type="password" maxLength={3} value={payment.cvv} onChange={e => setPayment(p => ({ ...p, cvv: e.target.value }))} placeholder="•••" />
+                <input style={{...S.input, color: '#1a1a2e', background: 'white'}} type="password" maxLength={3} value={payment.cvv} onChange={e => setPayment(p => ({ ...p, cvv: e.target.value }))} placeholder="•••" />
               </div>
             </div>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: '#f8fafc', padding: 12, borderRadius: 8, marginBottom: 14 }}>
@@ -963,11 +1003,11 @@ function SubmitClaim({ currentUser, userProfile, policies, claims, addAudit, set
         </div>
         <div style={{ marginBottom: 12 }}>
           <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Description</label>
-          <textarea style={{ ...S.input, resize: 'vertical' }} rows={3} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe what happened..." />
+          <textarea style={{ ...S.input, resize: 'vertical', color: '#1a1a2e', background: 'white' }} rows={3} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe what happened..." />
         </div>
         <div style={{ marginBottom: 12 }}>
           <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Claim Amount (€)</label>
-          <input style={S.input} type="number" value={amount} onChange={e => setAmount(e.target.value)} placeholder="Enter amount" />
+          <input style={{...S.input, color: '#1a1a2e', background: 'white'}} type="number" value={amount} onChange={e => setAmount(e.target.value)} placeholder="Enter amount" />
         </div>
         <div style={{ marginBottom: 14 }}>
           <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 5 }}>Evidence Upload</label>
@@ -989,17 +1029,20 @@ function SubmitClaim({ currentUser, userProfile, policies, claims, addAudit, set
   )
 }
 
-function TrackClaims({ claims, loading }) {
+function TrackClaims({ claims, loading, setView  }) {
   const steps = ['Submitted', 'Under Review', 'Pending Auth', 'Decision']
-const getStep = s => {
-  if (s === 'pending') return 1
-  if (s === 'recommended_approval') return 2
-  if (s === 'approved' || s === 'rejected') return 3
-  return 0
-}
+  const getStep = s => {
+    if (s === 'pending') return 1
+    if (s === 'recommended_approval') return 2
+    if (s === 'approved' || s === 'rejected') return 3
+    return 0
+  }
   return (
     <div>
-      <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>Track Claims</div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 4 }}>
+        <button style={{ ...S.btnSmall, background: 'rgba(13,148,136,0.1)', color: '#0d9488', border: '1px solid rgba(13,148,136,0.2)' }} onClick={() => setView('home')}>← Dashboard</button>
+        <div style={{ fontSize: 22, fontWeight: 700 }}>Track Claims</div>
+      </div>
       <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>Real-time status from Firestore</div>
       {loading ? <div style={S.card}><div style={{ color: '#94a3b8' }}>Loading claims...</div></div> : claims.length === 0 ? (
         <div style={S.card}><div style={{ fontSize: 13, color: '#94a3b8' }}>No claims submitted yet.</div></div>
@@ -1175,9 +1218,11 @@ function InitiatorDashboard({ currentUser, userProfile, view, setView, addAudit 
                   <td style={S.td}>€{c.amount}</td>
                   <td style={{ ...S.td, fontWeight: 600, color: c.fraudScore > 60 ? '#991b1b' : c.fraudScore > 30 ? '#b45309' : '#15803d' }}>{c.fraudScore}/100</td>
                   <td style={S.td}>
-                    <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600,
+                    <span style={{
+                      padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600,
                       background: c.status === 'recommended_approval' ? '#f3e8ff' : c.status === 'approved' ? '#dcfce7' : c.status === 'rejected' ? '#fef2f2' : '#fef3c7',
-                      color: c.status === 'recommended_approval' ? '#7c3aed' : c.status === 'approved' ? '#15803d' : c.status === 'rejected' ? '#991b1b' : '#b45309' }}>
+                      color: c.status === 'recommended_approval' ? '#7c3aed' : c.status === 'approved' ? '#15803d' : c.status === 'rejected' ? '#991b1b' : '#b45309'
+                    }}>
                       {c.status === 'recommended_approval' ? 'Pending Authorizer' : c.status.charAt(0).toUpperCase() + c.status.slice(1)}
                     </span>
                   </td>
@@ -1202,7 +1247,7 @@ function InitiatorDashboard({ currentUser, userProfile, view, setView, addAudit 
   )
 }
 
-function AuthorizerDashboard({ currentUser, userProfile, view, addAudit }) {
+function AuthorizerDashboard({ currentUser, userProfile, view, setView, addAudit }) {
   const [claims, setClaims] = useState([])
   const [loading, setLoading] = useState(true)
 
@@ -1300,14 +1345,14 @@ function AuthorizerDashboard({ currentUser, userProfile, view, addAudit }) {
         ))}
       </div>
       {pendingAuth.length > 0 && (
-        <div style={{ background: '#f3e8ff', border: '1px solid #d8b4fe', borderRadius: 8, padding: 14, marginBottom: 16 }}>
-          <div style={{ fontWeight: 600, color: '#7c3aed' }}>
-            {pendingAuth.length} claim(s) awaiting your final authorization
+        <div style={{ background: 'rgba(124,58,237,0.1)', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 8, padding: 14, marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div>
+            <div style={{ fontWeight: 600, color: '#7c3aed' }}>{pendingAuth.length} claim(s) awaiting your final authorization</div>
+            <div style={{ fontSize: 12, color: '#6d28d9', marginTop: 2 }}>{pendingAuth.map(c => c.claimRef).join(', ')}</div>
           </div>
-          <div style={{ fontSize: 12, color: '#6d28d9', marginTop: 2 }}>
-            {pendingAuth.map(c => c.claimRef).join(', ')}
-          </div>
+          <button style={{ ...S.btnSmall, background: '#7c3aed' }} onClick={() => setView('authorize')}>Action Now →</button>
         </div>
+          
       )}
       <div style={S.card}>
         <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 12 }}>All Claims</div>
@@ -1324,9 +1369,11 @@ function AuthorizerDashboard({ currentUser, userProfile, view, addAudit }) {
                   <td style={S.td}>€{c.amount}</td>
                   <td style={{ ...S.td, fontSize: 12 }}>{c.initiatorName || '—'}</td>
                   <td style={S.td}>
-                    <span style={{ padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600,
+                    <span style={{
+                      padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600,
                       background: c.status === 'recommended_approval' ? '#f3e8ff' : c.status === 'approved' ? '#dcfce7' : c.status === 'rejected' ? '#fef2f2' : '#fef3c7',
-                      color: c.status === 'recommended_approval' ? '#7c3aed' : c.status === 'approved' ? '#15803d' : c.status === 'rejected' ? '#991b1b' : '#b45309' }}>
+                      color: c.status === 'recommended_approval' ? '#7c3aed' : c.status === 'approved' ? '#15803d' : c.status === 'rejected' ? '#991b1b' : '#b45309'
+                    }}>
                       {c.status === 'recommended_approval' ? 'Pending Authorization' : c.status.charAt(0).toUpperCase() + c.status.slice(1)}
                     </span>
                   </td>
@@ -1576,7 +1623,7 @@ function AdminDashboard({ currentUser, userProfile, view, addAudit }) {
     </div>
   )
 
-if (view === 'users') return (
+  if (view === 'users') return (
     <div>
       <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>User Management</div>
       <div style={{ fontSize: 14, color: '#64748b', marginBottom: 20 }}>Manage user accounts — enable or disable profiles</div>
@@ -1594,9 +1641,9 @@ if (view === 'users') return (
                   <td style={S.td}>
                     <span style={roleBadge(u.role)}>
                       {u.role === 'officer_initiator' ? 'Initiator' :
-                       u.role === 'officer_authorizer' ? 'Authorizer' :
-                       u.role === 'admin' ? 'Administrator' :
-                       u.role === 'customer' ? 'Customer' : u.role}
+                        u.role === 'officer_authorizer' ? 'Authorizer' :
+                          u.role === 'admin' ? 'Administrator' :
+                            u.role === 'customer' ? 'Customer' : u.role}
                     </span>
                   </td>
                   <td style={{ ...S.td, fontWeight: 600, color: '#15803d' }}>✓ Enabled</td>
@@ -1632,21 +1679,21 @@ if (view === 'users') return (
 
   return (
     <div>
-     <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 4, color: '#0f1923', letterSpacing: '-0.5px' }}>Admin Dashboard 🛡️</div>
-<div style={{ fontSize: 14, color: '#64748b', marginBottom: 24 }}>Live system overview — all data from Firestore</div>
+      <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 4, color: '#0f1923', letterSpacing: '-0.5px' }}>Admin Dashboard 🛡️</div>
+      <div style={{ fontSize: 14, color: '#64748b', marginBottom: 24 }}>Live system overview — all data from Firestore</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
         {[
-  { label: 'Registered Users', val: users.length, color: '#0d9488', icon: '👥', bg: 'linear-gradient(135deg, #0f1923 0%, #0d3d36 100%)' },
-  { label: 'Active Policies', val: policies.filter(p => p.status === 'active').length, color: '#10b981', icon: '📋', bg: 'linear-gradient(135deg, #0f1923 0%, #064e3b 100%)' },
-  { label: 'Pending Claims', val: claims.filter(c => c.status === 'pending').length, color: '#f59e0b', icon: '⏳', bg: 'linear-gradient(135deg, #0f1923 0%, #3d2f00 100%)' },
-  { label: 'Open Incidents', val: incidents.filter(i => !i.resolved).length, color: '#ef4444', icon: '🚨', bg: 'linear-gradient(135deg, #0f1923 0%, #3d0f0f 100%)' }
-].map(s => (
-  <div key={s.label} style={{ background: s.bg, borderRadius: 16, border: '1px solid rgba(20,184,166,0.15)', padding: 20, textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
-    <div style={{ fontSize: 24, marginBottom: 8 }}>{s.icon}</div>
-    <div style={{ fontSize: 32, fontWeight: 800, color: s.color }}>{s.val}</div>
-    <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 4, letterSpacing: '0.3px' }}>{s.label}</div>
-  </div>
-))}
+          { label: 'Registered Users', val: users.length, color: '#0d9488', icon: '👥', bg: 'linear-gradient(135deg, #0f1923 0%, #0d3d36 100%)' },
+          { label: 'Active Policies', val: policies.filter(p => p.status === 'active').length, color: '#10b981', icon: '📋', bg: 'linear-gradient(135deg, #0f1923 0%, #064e3b 100%)' },
+          { label: 'Pending Claims', val: claims.filter(c => c.status === 'pending').length, color: '#f59e0b', icon: '⏳', bg: 'linear-gradient(135deg, #0f1923 0%, #3d2f00 100%)' },
+          { label: 'Open Incidents', val: incidents.filter(i => !i.resolved).length, color: '#ef4444', icon: '🚨', bg: 'linear-gradient(135deg, #0f1923 0%, #3d0f0f 100%)' }
+        ].map(s => (
+          <div key={s.label} style={{ background: s.bg, borderRadius: 16, border: '1px solid rgba(20,184,166,0.15)', padding: 20, textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
+            <div style={{ fontSize: 24, marginBottom: 8 }}>{s.icon}</div>
+            <div style={{ fontSize: 32, fontWeight: 800, color: s.color }}>{s.val}</div>
+            <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 4, letterSpacing: '0.3px' }}>{s.label}</div>
+          </div>
+        ))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         <div style={S.card}>
